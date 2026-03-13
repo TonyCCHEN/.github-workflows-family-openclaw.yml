@@ -23,7 +23,7 @@ jobs:
       - name: Run OpenClaw with Groq
         env:
           # Use Llama 3.3 70B via Groq for high performance
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY: ${{ yours.GROQ_API_KEY }}
           OPENCLAW_MODEL: "groq/llama-3.3-70b-versatile"
         run: |
           # The AI will check 'projects/current_task.md' for instructions
