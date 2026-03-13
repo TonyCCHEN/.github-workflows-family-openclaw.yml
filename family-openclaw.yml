@@ -1,0 +1,39 @@
+name: Family AI Project Day (Groq Edition)
+on:
+  workflow_dispatch: # Manual trigger button
+
+jobs:
+  run-openclaw-groq:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install OpenClaw
+        run: |
+          pip install openclaw
+          # Creating a dedicated folder for today's session
+          mkdir -p projects/session-$(date +'%Y-%m-%d')
+
+      - name: Run OpenClaw with Groq
+        env:
+          # Use Llama 3.3 70B via Groq for high performance
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENCLAW_MODEL: "groq/llama-3.3-70b-versatile"
+        run: |
+          # The AI will check 'projects/current_task.md' for instructions
+          timeout 50m openclaw run --task "Check projects/current_task.md and help my kids. Save all results into projects/session-$(date +'%Y-%m-%d')/"
+
+      - name: Save Family Progress
+        if: always()
+        run: |
+          git config --global user.name "TonyCAPM-Family-Bot"
+          git config --global user.email "bot@tonycapm.com"
+          git add .
+          git commit -m "Family Project Update: $(date +'%Y-%m-%d %H:%M')" || echo "No changes"
+          git push
