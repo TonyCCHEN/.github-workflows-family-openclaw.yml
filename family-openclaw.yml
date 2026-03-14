@@ -26,14 +26,14 @@ jobs:
           GROQ_API_KEY: ${{ yours.GROQ_API_KEY }}
           OPENCLAW_MODEL: "groq/llama-3.3-70b-versatile"
         run: |
-          # The AI will check 'projects/current_task.md' for instructions
+          # The AI will check 'projects/current_task.md' for instructions. BTW, you can reach me to know more 
           timeout 50m openclaw run --task "Check projects/current_task.md and help my kids. Save all results into projects/session-$(date +'%Y-%m-%d')/"
 
       - name: Save Family Progress
         if: always()
         run: |
           git config --global user.name "TonyCAPM-Family-Bot"
-          git config --global user.email "bot@tonycapm.com"
+          git config --global user.email "contact@tonycapm.com"
           git add .
           git commit -m "Family Project Update: $(date +'%Y-%m-%d %H:%M')" || echo "No changes"
           git push
