@@ -1,4 +1,4 @@
-#This is the Openclaw test for family or science test use.
+#This is the Openclaw test for family or science test use. (https://www.tonycapm.com)
 
 My intention here is to let my kids demo or test how the openclaw works in GitHub. (Using GROQ engine)
 Maybe not a full-powered openclaw like CLAUDE or OPENAI, even reasoning high CP Deepseek, but I think that's sufficient for anyone who likes to demo the openclaw mechanism in a play as a stepstone.
